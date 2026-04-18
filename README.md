@@ -13,14 +13,41 @@ The exercise was part of learning Bash/Linux workflow on Raspberry Pi Zero 2W, w
 - Practice working with packaged command-line tools.
 - Strengthen Linux/Bash workflow in a Debian enviroment
 
+
+## What needs to be installed(Prepare once)
+
+Only install this if they are not already available in your Debian GNU/Linux enviroment.
+
+```bash
+ sudo apt update
+ sudo apt install curl
+ sudo apt install iputils-ping
+ sudo apt install net-tools
+ mkdir -p $HOME/.local/bin
+ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+ source ~/.bashrc
+ curl -LsSf https://astral.sh/uv/install.sh | sh
+
 ## Enviroment
 
 - Raspberry Pi Zero 2W
 - debian GNU/Linux
 - Bash
-- Python 3
-- Git
-- Typer
+
+
+## Run the code
+
+There are two modes but we only used one in class.
+
+1. pip install . --break-system-packages      //used in class
+2. pip install -e .                            //the code needs to be runned in a virtual enviroment
+
+## Example
+
+- iot --help
+- iot greet <name>
+- net --help
+- net scan 192.168.1.0/27
 
 ## Repository structure
 
@@ -37,3 +64,6 @@ py-tooling/
         |-- __init__.py
         |-- __main__.py
         `-- main.py
+
+
+
