@@ -7,4 +7,4 @@ dist/
 .env
 .python-version
 .DS_Store
-
+uv.lock

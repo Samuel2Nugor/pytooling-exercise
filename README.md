@@ -1,6 +1,6 @@
 # Python packaging exercise
 
-This repository contains a classroom exercises focused on python packaging in a Debian/Linux enviroment.
+This repository contains exercises focused on python packaging in a Debian/Linux enviroment.
 
 The main purpose of the exercise was to understand how `pyproject.toml` is used to package Python code, how a `src/` layout is organized, and how python modules can be exposed as command-line tools.
 
@@ -37,17 +37,28 @@ Only install this if they are not already available in your Debian GNU/Linux env
 
 ## Run the code
 
-There are two modes but we only used one in class.
+There are three modes but we only used one in class.
 
 1. pip install . --break-system-packages      //used in class
-2. pip install -e .                            //the code needs to be runned in a virtual enviroment
+2. pip install -e .                          //the code needs to be runned in a virtual enviroment
+3. uv (recommended)                         // after cloning run:
+```bash
+uv sync
+uv run net --help
+  
 
-## Example
+### Examples with pip install
 
 - iot --help
 - iot greet <name>
 - net --help
-- net scan 192.168.1.0/27
+- net scan 192.168.1.0/24
+- net mac <ip>
+
+### Examples with uv
+
+- uv run net --help
+- uv run net ispi <mac>
 
 ## Repository structure
 
